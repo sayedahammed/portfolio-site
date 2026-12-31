@@ -1,0 +1,49 @@
+services:
+  nginx-proxy:
+    image: nginxproxy/nginx-proxy:1.11.9
+    container_name: nginx-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - proxy_certs:/etc/nginx/certs:ro
+      - proxy_vhost:/etc/nginx/vhost.d
+      - proxy_html:/usr/share/nginx/html
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+
+  acme-companion:
+    image: nginxproxy/acme-companion:2.8.4
+    container_name: nginx-proxy-acme
+    restart: unless-stopped
+    depends_on:
+      - nginx-proxy
+    environment:
+      DEFAULT_EMAIL: sayed@sayedahammed.com
+      NGINX_PROXY_CONTAINER: nginx-proxy
+    volumes:
+      - proxy_certs:/etc/nginx/certs
+      - proxy_vhost:/etc/nginx/vhost.d
+      - proxy_html:/usr/share/nginx/html
+      - acme_data:/etc/acme.sh
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  portfolio:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      VIRTUAL_HOST: "sayedahammed.com,www.sayedahammed.com"
+      VIRTUAL_PORT: "80"
+      ACME_HOST: "sayedahammed.com,www.sayedahammed.com"
+      HTTPS_METHOD: redirect
+    depends_on:
+      - nginx-proxy
+      - acme-companion
+
+volumes:
+  proxy_certs:
+  proxy_vhost:
+  proxy_html:
+  acme_data:

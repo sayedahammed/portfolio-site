@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal portfolio showcasing work, skills, memorable moments, and achievements.">
+  <title>Md. Sayed Ahammed - Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0b100e;
+      --surface: #111916;
+      --surface-raised: #17211c;
+      --line: #26352d;
+      --text: #edf5ef;
+      --muted: #9baaa0;
+      --green: #9be56d;
+      --green-strong: #71d54d;
+      --cyan: #70d9c2;
+      --amber: #e8bd72;
+      --header: rgba(11, 16, 14, .88);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --page: #f4f7f2;
+      --surface: #ffffff;
+      --surface-raised: #edf3eb;
+      --line: #d8e2d7;
+      --text: #17231b;
+      --muted: #627168;
+      --green: #397c27;
+      --green-strong: #347324;
+      --cyan: #187967;
+      --amber: #96621c;
+      --header: rgba(244, 247, 242, .9);
+      --shadow: 0 24px 70px rgba(32, 57, 38, .1);
+    }
+
+    * { scroll-margin-top: 90px; }
+    body {
+      background: var(--page);
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    a { color: inherit; }
+    .mono, .eyebrow, .terminal-prompt, .section-index, .skill-tag, .moment-date, .timeline-date {
+      font-family: "DM Mono", monospace;
+    }
+    .site-nav {
+      background: var(--header);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .navbar { min-height: 72px; }
+    .navbar-brand { color: var(--text); font-size: .98rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { color: var(--green); }
+    .navbar-nav .nav-link { color: var(--muted); font-size: .82rem; font-weight: 700; padding: .65rem .8rem !important; }
+    .navbar-nav .nav-link:hover, .navbar-nav .nav-link:focus { color: var(--green); }
+    .navbar-toggler { border-color: var(--line); color: var(--text); }
+    .navbar-toggler-icon { filter: invert(1); }
+    html[data-theme="light"] .navbar-toggler-icon { filter: none; }
+    .navbar-toggler:focus { box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--green) 30%, transparent); }
+    .theme-toggle {
+      width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%;
+      background: var(--surface); color: var(--amber); display: inline-grid; place-items: center;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .theme-toggle:hover { border-color: var(--green); transform: rotate(-12deg); }
+    .hero {
+      position: relative; overflow: hidden; padding: 148px 0 96px;
+      background-image: radial-gradient(circle at 79% 35%, color-mix(in srgb, var(--green) 9%, transparent), transparent 28%),
+        linear-gradient(var(--page), var(--page));
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 52px 52px; mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    .hero-content, .hero-portrait { position: relative; z-index: 1; }
+    .eyebrow { color: var(--green); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; }
+    .terminal-prompt { color: var(--muted); font-size: .82rem; }
+    .terminal-prompt .prompt-symbol { color: var(--green); }
+    h1 { max-width: 720px; font-size: clamp(3rem, 7.2vw, 6.3rem); line-height: .99; letter-spacing: -.075em; font-weight: 800; }
+    h1 .accent { color: var(--green); }
+    .hero-copy { max-width: 590px; color: var(--muted); font-size: 1.05rem; line-height: 1.85; }
+    .btn-terminal {
+      --bs-btn-color: #0d150e; --bs-btn-bg: var(--green); --bs-btn-border-color: var(--green);
+      --bs-btn-hover-color: #0d150e; --bs-btn-hover-bg: var(--green-strong); --bs-btn-hover-border-color: var(--green-strong);
+      border-radius: 6px; padding: .85rem 1.15rem; font-weight: 800; font-size: .85rem;
+    }
+    html[data-theme="light"] .btn-terminal {
+      --bs-btn-color: #0d150e; --bs-btn-bg: #76c653; --bs-btn-border-color: #76c653;
+      --bs-btn-hover-color: #0d150e; --bs-btn-hover-bg: #64b746; --bs-btn-hover-border-color: #64b746;
+    }
+    .btn-outline-terminal {
+      color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+      padding: .85rem 1.15rem; font-size: .85rem; font-weight: 800;
+    }
+    .btn-outline-terminal:hover { color: var(--green); border-color: var(--green); background: transparent; }
+    .hero .btn { white-space: nowrap; }
+    .portrait-wrap { width: min(100%, 300px); aspect-ratio: 1; position: relative; margin: auto; }
+    .portrait-wrap::before {
+      content: ""; position: absolute; inset: 7%; border: 1px solid var(--green);
+      border-radius: 50%; transform: translate(13px, 13px); opacity: .6;
+    }
+    .portrait {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      border-radius: 50%; border: 7px solid var(--surface-raised); box-shadow: var(--shadow);
+    }
+    .portrait-label {
+      position: absolute; right: -10px; bottom: 32px; padding: .7rem .9rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+      box-shadow: var(--shadow); font: .72rem "DM Mono", monospace;
+    }
+    .portrait-label i { color: var(--green); }
+    .status-dot { display: inline-block; width: 8px; height: 8px; margin-right: .45rem; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    .section { padding: 100px 0; }
+    .section-alt { background: var(--surface); border-block: 1px solid var(--line); }
+    .section-heading { max-width: 720px; margin-bottom: 3rem; }
+    .section-heading h2 { margin: .7rem 0 1rem; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -.06em; }
+    .section-heading p { color: var(--muted); line-height: 1.8; }
+    .moment-quote { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+    .moment-quote cite { display: block; margin-top: .35rem; color: var(--green); font: .72rem "DM Mono", monospace; font-style: normal; }
+    .section-index { color: var(--green); font-size: clamp(.85rem, 1.4vw, 1rem); }
+    .about-copy { color: var(--muted); font-size: .98rem; line-height: 1.9; }
+    .about-copy strong { color: var(--text); font-weight: 700; }
+    .terminal-card, .skill-card, .achievement-card, .contact-card {
+      height: 100%; padding: 1.5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    }
+    .terminal-card { background: var(--surface-raised); }
+    .terminal-bar { display: flex; gap: 6px; margin-bottom: 1.3rem; }
+    .terminal-bar span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+    .terminal-bar span:first-child { background: #e87567; }
+    .terminal-bar span:nth-child(2) { background: #e8bd72; }
+    .terminal-bar span:nth-child(3) { background: #78c985; }
+    .terminal-line { color: var(--muted); font: .82rem/2 "DM Mono", monospace; }
+    .terminal-line b { color: var(--cyan); font-weight: 400; }
+    .terminal-line em { color: var(--green); font-style: normal; }
+    .skill-card { transition: transform .2s ease, border-color .2s ease; }
+    .skill-card:hover, .achievement-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--green) 55%, var(--line)); }
+    .skill-icon, .achievement-icon { color: var(--green); font-size: 1.45rem; }
+    .skill-card h3 { margin: 1rem 0 .7rem; font-size: 1rem; font-weight: 800; }
+    .skill-card p, .achievement-card p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.7; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+    .skill-tag { color: var(--muted); padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 4px; font-size: .67rem; }
+    .moment-card { overflow: hidden; position: relative; height: 100%; min-height: 320px; border-radius: 10px; background: var(--surface-raised); }
+    .moment-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .moment-card:hover img { transform: scale(1.05); }
+    .moment-card::after { content: ""; position: absolute; inset: 25% 0 0; background: linear-gradient(transparent, rgba(5, 10, 7, .88)); }
+    .moment-caption { position: absolute; z-index: 1; bottom: 0; left: 0; right: 0; padding: 1.4rem; color: #f3f8f3; }
+    .moment-date { color: var(--green); font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; }
+    .moment-caption h3 { margin: .45rem 0; font-size: 1.18rem; font-weight: 800; }
+    .moment-caption p { margin: 0; color: rgba(243, 248, 243, .76); font-size: .8rem; }
+    .timeline { position: relative; padding-left: 1.7rem; }
+    .timeline::before { content: ""; position: absolute; left: 5px; top: 9px; bottom: 12px; width: 1px; background: var(--line); }
+    .timeline-item { position: relative; padding: 0 0 2rem 1rem; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before { content: ""; position: absolute; left: -1.7rem; top: 6px; width: 11px; height: 11px; border: 2px solid var(--green); border-radius: 50%; background: var(--page); }
+    .timeline-date { color: var(--green); font-size: .7rem; letter-spacing: .04em; }
+    .timeline-item h3 { margin: .45rem 0 .3rem; font-size: 1rem; font-weight: 800; }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: .83rem; line-height: 1.7; }
+    .achievement-card { background: var(--surface-raised); transition: transform .2s ease, border-color .2s ease; }
+    .achievement-year { display: block; margin: .9rem 0 .45rem; color: var(--green); font: .72rem "DM Mono", monospace; }
+    .achievement-card h3 { font-size: .98rem; font-weight: 800; }
+    .contact-card { background: var(--surface-raised); }
+    .contact-link { color: var(--green); font-weight: 800; text-decoration: none; }
+    .contact-link:hover { color: var(--cyan); }
+    .social-link { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-right: .4rem; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); text-decoration: none; transition: color .2s, border-color .2s; }
+    .social-link:hover { color: var(--green); border-color: var(--green); }
+    footer { padding: 1.5rem 0; border-top: 1px solid var(--line); color: var(--muted); font: .7rem "DM Mono", monospace; }
+    @media (max-width: 767.98px) {
+      .hero { padding-top: 116px; padding-bottom: 72px; }
+      .portrait-wrap { width: min(60vw, 225px); }
+      .portrait-label { right: 50%; bottom: -12px; transform: translateX(50%); white-space: nowrap; }
+      .section { padding: 76px 0; }
+      .navbar-collapse { padding: .7rem 0 1rem; }
+    }
+    @media (max-width: 575.98px) {
+      .row.g-5 { --bs-gutter-x: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav fixed-top">
+    <nav class="navbar navbar-expand-lg container" aria-label="Main navigation">
+      <a class="navbar-brand" href="#home"><span class="brand-mark">~/</span> sayed</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#portfolioNav" aria-controls="portfolioNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="portfolioNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#moments">Moments</a></li>
+          <li class="nav-item"><a class="nav-link" href="#journey">Journey</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">
+              <i class="bi bi-sun-fill" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-7">
+            <p class="terminal-prompt mb-4"><span class="prompt-symbol">sayed@portfolio</span>:~$ whoami</p>
+            <p class="eyebrow mb-3"><span class="status-dot"></span> Senior Software Engineer</p>
+            <h1 class="mb-4">Engineering<br><span class="accent">reliable software.</span></h1>
+            <p class="hero-copy mb-4">I'm Sayed, a Senior Software Engineer focused on building reliable backend services, web applications, and integrations with Java, Spring Boot, JavaScript, PHP, and relational databases.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-terminal" href="#moments" aria-label="Explore my story">My story <i class="bi bi-arrow-down-right ms-2" aria-hidden="true"></i></a>
+              <a class="btn btn-outline-terminal" href="https://linkedin.com/in/sayedswe" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn"><i class="bi bi-linkedin me-2" aria-hidden="true"></i>LinkedIn <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></a>
+              <a class="btn btn-outline-terminal" href="assets/Md_Sayed_Ahammed_Resume_01.pdf" download aria-label="Download Resume"><i class="bi bi-file-earmark-arrow-down me-2" aria-hidden="true"></i>Resume</a>
+            </div>
+          </div>
+          <div class="col-lg-5 hero-portrait">
+            <div class="portrait-wrap">
+              <img class="portrait" src="assets/sayed-profile.jpg" alt="Portrait of Sayed">
+              <div class="portrait-label"><i class="bi bi-code-slash me-1" aria-hidden="true"></i> Sayed · Software Engineer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-7">
+            <div class="section-heading mb-4">
+              <span class="section-index">A LITTLE ABOUT ME</span>
+              <h2>Software engineer.<br>Always learning.</h2>
+            </div>
+            <div class="about-copy">
+              <p><strong>I'm Sayed</strong>, a Senior Software Engineer who enjoys solving problems and building dependable software. My work spans backend services, web applications, databases, and integrations.</p>
+              <p>I'm continuously learning and enjoy exploring ideas with a team. This page brings together my skills, selected moments, and professional milestones.</p>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="terminal-card">
+              <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="terminal-line"><b>$</b> cat <em>profile.json</em></div>
+              <div class="terminal-line">{</div>
+              <div class="terminal-line">&nbsp; "name": <em>"Md. Sayed Ahammed"</em>,</div>
+              <div class="terminal-line">&nbsp; "calls_me": <em>"Sayed"</em>,</div>
+              <div class="terminal-line">&nbsp; "role": <em>"Senior Software Engineer"</em>,</div>
+              <div class="terminal-line">&nbsp; "focus": <em>"Building reliable software"</em></div>
+              <div class="terminal-line">}</div>
+              <div class="terminal-line mt-2"><b>$</b> <span class="status-dot"></span> all systems curious</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-index">THINGS I BRING</span>
+          <h2>Engineering skills<br>for real-world work.</h2>
+          <p>Technologies and tools I work with across application development, APIs, data, and infrastructure.</p>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card">
+              <i class="bi bi-braces skill-icon" aria-hidden="true"></i>
+              <h3>Backend development</h3>
+              <p>Building application services and server-side features.</p>
+              <div class="skill-tags"><span class="skill-tag">Java</span><span class="skill-tag">Spring Boot</span><span class="skill-tag">Spring Security</span><span class="skill-tag">JPA</span><span class="skill-tag">Hibernate</span><span class="skill-tag">PHP</span><span class="skill-tag">Laravel</span></div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card">
+              <i class="bi bi-window skill-icon" aria-hidden="true"></i>
+              <h3>Frontend development</h3>
+              <p>Creating interactive web experiences and interfaces.</p>
+              <div class="skill-tags"><span class="skill-tag">HTML</span><span class="skill-tag">CSS</span><span class="skill-tag">Bootstrap</span><span class="skill-tag">JavaScript</span><span class="skill-tag">jQuery</span><span class="skill-tag">React</span></div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card">
+              <i class="bi bi-database skill-icon" aria-hidden="true"></i>
+              <h3>Data &amp; APIs</h3>
+              <p>Working with relational data and service integrations.</p>
+              <div class="skill-tags"><span class="skill-tag">SQL</span><span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">RESTful APIs</span><span class="skill-tag">API Integration</span></div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card">
+              <i class="bi bi-cloud-arrow-up skill-icon" aria-hidden="true"></i>
+              <h3>Tools &amp; cloud</h3>
+              <p>Version control, containers, infrastructure, and cloud basics.</p>
+              <div class="skill-tags"><span class="skill-tag">Git</span><span class="skill-tag">Docker</span><span class="skill-tag">Terraform</span><span class="skill-tag">Basic AWS Cloud</span></div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card">
+              <i class="bi bi-translate skill-icon" aria-hidden="true"></i>
+              <h3>Bangla</h3>
+              <p>Native</p>
+              <div class="skill-tags"><span class="skill-tag">Language</span><span class="skill-tag">Native</span></div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card">
+              <i class="bi bi-chat-dots skill-icon" aria-hidden="true"></i>
+              <h3>English</h3>
+              <p>Proficient</p>
+              <div class="skill-tags"><span class="skill-tag">Language</span><span class="skill-tag">Proficient</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="moments">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-index">THE GOOD STUFF</span>
+          <h2>Some moments<br>that made me.</h2>
+          <blockquote class="moment-quote"><p class="mb-0">“Memory... is the diary that we all carry about with us.”</p><cite>— Oscar Wilde</cite></blockquote>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <article class="moment-card">
+              <img src="assets/moment-01-teamwork.jpeg" alt="A team working together at laptops" loading="lazy">
+              <div class="moment-caption"><h3>Teamwork</h3><p>Working together and sharing ideas.</p></div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="moment-card">
+              <img src="assets/moment-02-birthday-celebration.png" alt="Birthday cake celebrating Sayed's birthday" loading="lazy">
+              <div class="moment-caption"><h3>Birthday Celebration</h3><p>A sweet birthday surprise.</p></div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="moment-card">
+              <img src="assets/moment-03-robi-townhall.jpg" alt="Sayed at Robi Townhall 2026 in Cox's Bazar" loading="lazy">
+              <div class="moment-caption"><h3>Robi Townhall</h3><p>A memorable moment from the 2026 townhall.</p></div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="moment-card">
+              <img src="assets/moment-04-coffee-adda.png" alt="Sayed and friends sharing coffee at a cafe" loading="lazy">
+              <div class="moment-caption"><h3>Coffee Adda</h3><p>A relaxed coffee break with good company.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <div class="section-heading mb-4">
+              <span class="section-index">THE JOURNEY</span>
+              <h2>One thing led<br>to another.</h2>
+              <blockquote class="moment-quote mb-0"><p class="mb-0">“Energy and persistence conquer all things.”</p><cite>— Benjamin Franklin</cite></blockquote>
+              <p class="mb-0 mt-3">Want to learn more about my experience? <a class="contact-link" href="https://linkedin.com/in/sayedswe" target="_blank" rel="noopener noreferrer">Visit my LinkedIn profile <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>.</p>
+            </div>
+            <div class="timeline">
+              <article class="timeline-item"><span class="timeline-date">CURRENT ROLE</span><h3>Senior Software Engineer · Robi Axiata PLC</h3><p>I collaborate with cross-functional teams, bringing diverse perspectives together to solve meaningful problems. Working with talented colleagues keeps me learning, adapting, and growing every day.</p></article>
+              <article class="timeline-item"><span class="timeline-date">PREVIOUS EXPERIENCE</span><h3>Senior Software Engineer · RedDot Digital Limited</h3><p>At RedDot Digital Limited, I worked across mobile financial services, SOC monitoring, and telecom solutions. Exposure to these diverse domains broadened my technical perspective, strengthened my adaptability, and gave me valuable opportunities to keep learning.</p></article>
+              <article class="timeline-item"><span class="timeline-date">EDUCATION</span><h3>B.Sc. in CSE · Daffodil International University</h3><p>My degree opened the door to the world of computer science. With guidance from my faculty, I gained essential knowledge and built a strong foundation for my career in software engineering.</p></article>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="section-heading mb-4">
+              <span class="section-index">PROUD LITTLE MILESTONES</span>
+              <h2>Good work.<br>Good people.</h2>
+              <blockquote class="moment-quote mb-0"><p class="mb-0">“Well done is better than well said.”</p><cite>— Benjamin Franklin</cite></blockquote>
+            </div>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <article class="achievement-card">
+                  <i class="bi bi-award achievement-icon" aria-hidden="true"></i>
+                  <span class="achievement-year">2024 · Q2</span>
+                  <h3>Outstanding Agility</h3>
+                  <p>RedDot Digital Limited</p>
+                </article>
+              </div>
+              <div class="col-sm-6">
+                <article class="achievement-card">
+                  <i class="bi bi-stars achievement-icon" aria-hidden="true"></i>
+                  <span class="achievement-year">2022 · Q3</span>
+                  <h3>Star Developer</h3>
+                  <p>RedDot Digital Limited</p>
+                </article>
+              </div>
+              <div class="col-sm-6">
+                <article class="achievement-card">
+                  <i class="bi bi-trophy achievement-icon" aria-hidden="true"></i>
+                  <span class="achievement-year">2021 · Q2</span>
+                  <h3>Outstanding Agility</h3>
+                  <p>RedDot Digital Limited</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="contact-card text-center py-5 px-4 px-md-5">
+              <span class="section-index">GET IN TOUCH</span>
+              <h2 class="mt-3 mb-3 fw-bolder" style="font-size:clamp(2rem, 5vw, 3.4rem); letter-spacing:-.06em;">Let’s build something meaningful.</h2>
+              <p class="mx-auto mb-4" style="max-width:570px;color:var(--muted);line-height:1.8;">Have a project, a technical question, or just want to connect? Feel free to reach out by email or find me on LinkedIn and GitHub.</p>
+              <a class="btn btn-terminal mb-4" href="mailto:sayed@sayedahammed.com">Email me <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></a>
+              <div><a class="social-link" href="https://linkedin.com/in/sayedswe" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i></a><a class="social-link" href="https://github.com/sayedahammed" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i></a><a class="social-link" href="https://www.instagram.com/" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></div>
+              <p class="mt-3 mb-0"><a class="contact-link" href="mailto:sayed@sayedahammed.com">sayed@sayedahammed.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>© <span id="year"></span> Md. Sayed Ahammed. Made with curiosity.</span>
+      <a class="text-decoration-none" href="#home" style="color:var(--muted)">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = themeToggle.querySelector("i");
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      root.dataset.theme = savedTheme;
+    }
+
+    function updateThemeButton() {
+      const isDark = root.dataset.theme === "dark";
+      themeIcon.className = isDark ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+
+    updateThemeButton();
+    themeToggle.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("portfolio-theme", root.dataset.theme);
+      updateThemeButton();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
